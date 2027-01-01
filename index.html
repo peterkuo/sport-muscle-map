@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Sport Muscle Map — offline 2D bilateral muscle load, left-right balance mirror and dual-sport complementarity tool across 64 sports.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sport Muscle Map">
+  <meta property="og:description" content="Compare bilateral muscle load, spot left-right imbalances and find complementary sports offline.">
+  <title>Sport Muscle Map</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./body-svg.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">Sport Muscle Map</strong>
+        <small id="version" dir="ltr"></small>
+        <span class="byline" dir="ltr">by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="share" type="button" class="icon-pill" aria-label="Share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-text="share">Share</span>
+        </button>
+        <button id="help" type="button" class="help-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <nav class="mode-bar" role="tablist" aria-label="Mode">
+      <button id="modeSingle" type="button" role="tab" aria-selected="true" class="mode-tab is-active" data-mode="single" data-text="modeSingle">Balance Mirror</button>
+      <button id="modeCompare" type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="compare" data-text="modeCompare">Compare 2 Sports</button>
+      <button id="modeMuscle" type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="muscle" data-text="modeMuscle">By Muscle</button>
+      <div class="mobile-view-switch" role="group" aria-label="View">
+        <button id="viewMap" type="button" class="sub-tab is-active" data-text="viewMap">Body</button>
+        <button id="viewData" type="button" class="sub-tab" data-text="viewData">Details</button>
+      </div>
+    </nav>
+
+    <div class="workspace" id="workspace" data-mobile-view="map">
+      <section class="stage-card" id="stageCard" aria-label="Muscle body map">
+        <div class="stage-head">
+          <div class="stage-title-wrap">
+            <h1 id="stageHeading" class="stage-heading">Badminton</h1>
+            <span id="evidenceBadge" class="badge"></span>
+          </div>
+          <div class="stage-controls">
+            <button id="flipHand" type="button" class="chip-btn" aria-pressed="false" title="Mirror left/right">
+              <span data-text="domRight" id="flipHandLabel">Right-handed</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="bodyStage" class="body-stage"></div>
+
+        <div class="stage-footer">
+          <div id="legendBar" class="legend-bar" aria-label="Scale"></div>
+          <div id="muscleInspect" class="inspect-strip" aria-live="polite"></div>
+          <p class="disclaimer-line" data-text="shortDisclaimer">Model estimate for reference only — not medical advice.</p>
+        </div>
+      </section>
+
+      <section class="panel-card" id="panelCard" aria-label="Controls and breakdown">
+        <div id="controlsSingle" class="control-block">
+          <div class="cat-strip" id="catStrip" role="group" aria-label="Categories"></div>
+          <div class="picker-row">
+            <label for="sportA" data-text="sportLabel">Sport</label>
+            <select id="sportA"></select>
+          </div>
+          <div id="moveRow" class="move-row">
+            <span class="row-label" data-text="movementsLabel">Movements</span>
+            <div id="moveChips" class="move-chips"></div>
+          </div>
+        </div>
+
+        <div id="controlsCompare" class="control-block" hidden>
+          <div class="compare-pickers">
+            <div class="picker-row picker-a">
+              <label for="compareA"><span class="dot dot-a"></span><span data-text="sportALabel">Sport A</span></label>
+              <select id="compareA"></select>
+            </div>
+            <button id="swapSports" type="button" class="swap-btn" aria-label="Swap">⇄</button>
+            <div class="picker-row picker-b">
+              <label for="compareB"><span class="dot dot-b"></span><span data-text="sportBLabel">Sport B</span></label>
+              <select id="compareB"></select>
+            </div>
+          </div>
+          <div class="preset-row" id="comparePresets"></div>
+        </div>
+
+        <div id="controlsMuscle" class="control-block" hidden>
+          <div class="picker-row">
+            <label for="muscleSelect" data-text="muscleLabel">Target Muscle</label>
+            <select id="muscleSelect"></select>
+          </div>
+          <p class="hint-line" data-text="muscleHint">Tap any muscle on the body map to rank the sports that load it most.</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="breakdown-wrap">
+          <div class="breakdown-head">
+            <h2 id="breakdownTitle" class="breakdown-title">Muscle Breakdown</h2>
+            <div id="sortSwitch" class="mini-switch" role="group">
+              <button id="sortLoad" type="button" class="mini-btn is-active" data-text="sortLoad">Load</button>
+              <button id="sortAsym" type="button" class="mini-btn" data-text="sortAsym">L/R Gap</button>
+            </div>
+          </div>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <p data-text="helpIntro"></p>
+    <h3 data-text="dataSourceTitle">Data Source &amp; Disclaimer</h3>
+    <p data-text="dataSourceBody"></p>
+    <p class="attr-box" dir="ltr">
+      Muscle activation dataset adapted from <a href="https://booca.org" target="_blank" rel="noopener noreferrer">Booca All Sports (booca.org)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Curated 64-sport subset with bilateral [L, R] aggregation. App code &amp; 2D SVG artwork: MIT License.
+    </p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="sport-muscle-map.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=sport-muscle-map&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026–2027 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
